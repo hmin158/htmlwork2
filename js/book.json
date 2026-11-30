@@ -1,0 +1,16 @@
+{
+  "title":"자바프로그래밍 기초",
+  "author":["구본민","김길동"],
+  "price": 20000,
+  "print":function(){
+    console.log(title);
+  },
+  "addbook" : {
+    "title":"자바프로그래밍 기초-부록",
+  "author":["구본민","김길동"],
+  "price": 3000
+  }
+
+  
+
+}

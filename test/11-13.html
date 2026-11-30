@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마포구청 분야별 정보</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "맑은 고딕", sans-serif;
+            background-color: #f7f7f7;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* 전체 화면 */
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            background-color: white;
+        }
+
+        /* 최상단 메뉴 */
+        .top-menu {
+            min-height: 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            border-bottom: 1px solid #ddd;
+            background-color: #fafafa;
+        }
+
+        /* 상단 왼쪽과 오른쪽 메뉴 */
+        .top-left,
+        .top-right {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .top-menu a {
+            font-size: 13px;
+            color: #777;
+            white-space: nowrap;
+        }
+
+        .top-left li:first-child a,
+        .top-right li:first-child a {
+            color: #0071bc;
+            font-weight: bold;
+        }
+
+        /* 로고 영역 */
+        .header {
+            height: 110px;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            background-color: white;
+        }
+
+        .logo {
+            color: #009fe3;
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            margin-left: 20px;
+            font-size: 17px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        /* 파란색 메뉴바 */
+        .nav {
+            min-height: 65px;
+            background-color: #0071bc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 10px 40px;
+        }
+
+        .nav ul {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: space-around;
+            gap: 15px;
+        }
+
+        .nav li a {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .nav li a:hover {
+            color: #d7efff;
+        }
+
+        /* 검색창 */
+        .search {
+            width: 280px;
+            height: 38px;
+            background-color: white;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            flex-shrink: 0;
+        }
+
+        .search input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        /* 메인 대시보드 */
+        .content {
+            width: 100%;
+            min-height: calc(100vh - 220px);
+            padding: 60px 5%;
+            background-color: #f7f7f7;
+        }
+
+        .content h2 {
+            font-size: 30px;
+            margin: 0 0 40px;
+            color: #333;
+        }
+
+        /* 네모 상자 정렬 */
+        .service-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        /* 각각의 네모 상자 */
+        .service {
+            width: calc((100% - 140px) / 5);
+            height: 170px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: #444;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .service:hover {
+            background-color: #eaf5ff;
+            transform: translateY(-5px);
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* 화면이 좁을 때 */
+        @media (max-width: 1100px) {
+            .top-menu {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 12px 20px;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+            }
+
+            .service {
+                width: calc((100% - 70px) / 3);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 0 20px;
+            }
+
+            .nav ul {
+                flex-wrap: wrap;
+            }
+
+            .content {
+                padding: 30px 15px;
+            }
+
+            .service-list {
+                gap: 20px;
+            }
+
+            .service {
+                width: calc((100% - 20px) / 2);
+                height: 140px;
+            }
+
+            .icon {
+                font-size: 40px;
+            }
+
+            .name {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 최상단 메뉴 -->
+    <div class="top-menu">
+
+        <!-- 왼쪽 메뉴 -->
+        <ul class="top-left">
+            <li><a href="#">마포구청</a></li>
+            <li><a href="#">보건소</a></li>
+            <li><a href="#">평생학습포털</a></li>
+            <li><a href="#">동주민센터</a></li>
+            <li><a href="#">문화관광</a></li>
+            <li><a href="#">마포청년정보</a></li>
+            <li><a href="#">교육의 달</a></li>
+            <li><a href="#">마포구의회</a></li>
+        </ul>
+
+        <!-- 오른쪽 메뉴 -->
+        <ul class="top-right">
+            <li><a href="#">🔵 구청소식 문자알림</a></li>
+            <li><a href="#">♙ 로그인</a></li>
+            <li><a href="#">♙ 마이페이지</a></li>
+            <li><a href="#">◎ 언어선택</a></li>
+        </ul>
+
+    </div>
+
+    <!-- 로고 -->
+    <header class="header">
+        <div class="logo">MAPO</div>
+        <div class="logo-text">
+            다시 뛰는 마포!<br>
+            함께하는 미래!
+        </div>
+    </header>
+
+    <!-- 파란색 메뉴바 -->
+    <nav class="nav">
+        <ul>
+            <li><a href="#">전자민원창구</a></li>
+            <li><a href="#">소통과 참여</a></li>
+            <li><a href="#">열린행정</a></li>
+            <li><a href="#">마포구 소개</a></li>
+            <li><a href="#">분야별 정보</a></li>
+        </ul>
+
+        <div class="search">
+            <input type="text" placeholder="검색어 입력">
+            🔍
+        </div>
+    </nav>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="content">
+
+        <h2>분야별 정보</h2>
+
+        <!-- 대시보드 네모 상자 -->
+        <div class="service-list">
+
+            <div class="service">
+                <span class="icon">♿</span>
+                <span class="name">사회복지</span>
+            </div>
+
+            <div class="service">
+                <span class="icon">🚨</span>
+                <span class="name">안전마포</span>
+            </div>
+
+            <div class="service">
+                <span class="icon">💼</span>
+                <span class="name">일자리/경제</span>
+            </div>
+
+            <div class="service">
+                <span class="icon">🏅</span>
+                <span class="name">교육/생활체육</span>
+            </div>
+
+            <div class="service">
+                <span class="icon">🚗</span>
+                <span class="name">교통/주차</span>
+            </div>
+
+            <div class="service">
+                <span class="icon">🌳</span>
+                <span class="name">환경/재활용</span>
+            </div>
+
+            <div class="service">
+                <span class="icon">🏢</span>
+                <span class="name">건축/부동산</span>
+            </div>
+
+            <div class="service">
+                <span class="icon">🐶</span>
+                <span class="name">동물복지</span>
+            </div>
+
+            <div class="service">
+                <span class="icon">🩺</span>
+                <span class="name">건강정보</span>
+            </div>
+
+            <div class="service">
+                <span class="icon">👶</span>
+                <span class="name">아동친화도시</span>
+            </div>
+
+            <div class="service">
+                <span class="icon">🏠</span>
+                <span class="name">
+                    베이비시터하우스<br>
+                    어린이집
+                </span>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

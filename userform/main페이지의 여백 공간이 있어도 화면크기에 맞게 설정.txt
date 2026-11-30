@@ -1,0 +1,49 @@
+html, body : HTML 문서 전체와 본문 영역을 의미합니다.
+min-height: 100% : 부모 요소의 높이를 기준으로 최소 높이를 100%로 설정합니다.
+화면 내용이 많아지면 높이가 더 늘어날 수 있습니다.
+html, body
+{
+    min-height: 100%;
+}
+
+min-height: 100vh : 브라우저 화면 높이의 최소 100%를 차지합니다.
+vh는 viewport height의 약자로, 브라우저 화면의 높이를 의미합니다.
+100vh는 화면 높이 전체입니다.
+display: flex : Flexbox 레이아웃을 사용합니다.
+flex-direction: column : 자식 요소들을 가로가 아닌 세로 방향으로 배치합니다.
+body{
+      min-height: 100vh;
+      display: flex;
+     flex-direction: column;
+}
+flex: 1 : 남아 있는 공간을 .main 영역이 모두 차지하도록 합니다.
+화면 내용이 적어도 Footer가 페이지 아래쪽에 위치할 수 있도록 도와줍니다.
+내용이 많아지면 .main 영역도 함께 늘어납니다.
+.main {
+	 flex: 1;
+}
+
+--------------------
+main의 크기를 중앙에 맞추는 방법
+html, body{
+        min-height: 100%;
+}
+
+body{
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+}
+    .main {
+    flex: 1;
+} 
+
+<body>
+    <header>헤더</header>
+
+    <main class="main">
+        메인 콘텐츠
+    </main>
+
+    <footer>푸터</footer>
+</body>
